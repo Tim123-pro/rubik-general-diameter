@@ -2,7 +2,7 @@
 
 **Author:** DMK - Tim123-pro  
 **Date:** December 21, 2026  
-**Repository:** <https://github.com/Tim123-pro/rubik-general-diameter> (verification tag: `v1.0-verification`; no proof-assistant or AI output is presented as an independent referee review).
+**Repository:** <https://github.com/Tim123-pro/rubik-general-diameter> (verification tag: `v1.0-verification`, commit `ebb4f2a424407b9e3d00982248f8cfb6aac69ccd`; no proof-assistant or AI output is presented as an independent referee review).
 
 ---
 
