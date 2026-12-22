@@ -1,0 +1,39 @@
+[1] Exact asymptotic leading constants
+    Hypercube d=3: M=24, k=4, c*=8.929102, c_super=13.522896
+    Hypercube d=4: M=192, k=24, c*=15.946225, c_super=34.178920
+    Hypercube d=5: M=1920, k=192, c*=22.865527, c_super=65.621669
+    Rubik's board n1 x n2 x 1: c_std = ln(6)/4 = 0.447940, c_super = ln(12)/4 = 0.621227
+    180-deg cuboid n1 x n2 x n3 (per n_i n_j): c_std = ln(12)/4 = 0.621227, c_super = ln(48)/4 = 0.967800
+      (cubic n x n x n 180-deg: 3*ln(12)/4 = 1.863680, 3*ln(48)/4 = 2.903401)
+    Square cuboid n x n x m: cap_std=1.062124 n^2, side_std=3.916007 nm; cap_sup=2.477864 n^2, side_sup=4.955728 nm
+      (at m=n: total_std=4.978131, total_sup=7.433592)
+    m-slice Megaminx: per m^2/ln m -> std=131.178273, super=187.935026 (per n^2/ln n -> std=32.794568, super=46.983757)
+    n-layer Pyraminx: std=4.273392, super=6.431356
+
+[2] Non-symmetric Z/mZ-graded interleaved singular-value mixing bound
+    Verified 200 random non-symmetric graded chains (m in {1,2,3,5}), max operator-identity error = 1.11e-16
+
+[3] Exact n1 x n2 x 1 Rubik's Board audit
+    6x8x1 board (192 oriented slots): 3-cycle isolation & tube-stage + compensation PASSED
+    5x7x1 board (140 oriented slots): 3-cycle isolation & tube-stage + compensation PASSED
+
+[4] Exact 8x10x12 180-degree Cuboid audit
+    8x10x12 cuboid (592 stickers): (CR2) vanishing, tube-stage exact on all targets and 544 outside stickers; 8x10x2 bounded-n3 |G_pair|=96, visible=12 PASSED
+
+[5] Exact 10x10x12 Square-Tower Cuboid dual-template audit
+    10x10x12 square cuboid (680 stickers): z-cap & side isolation + side cert (|H|=144, |C_side|=72, w1/w2) + cap 3-cycles (3/680 each) PASSED
+
+[6] Exact 3D m-slice Megaminx (m=8) audit
+    m=8 Megaminx (4332 stickers = 12 caps + 480 strips + 3840 corners): single-chirality 3-cycle (3/4332), (CR2) vanishing, tube-stage & order-5 comp on 3852 outside stickers PASSED
+
+[7] Exact n=12 Pyraminx & End-to-End Double-Sweep (Theorem 2.6) audit
+    n=12 Pyraminx (576 stickers): (CR2) vanishing, T(3,z) Alt(12)-conjugate to T(1,x), single-orbit 3-cycles (UP & DN), 10x5 Double-Sweep, n=10^6 residual (4.4974 < 31/6) PASSED
+
+[8] Sharpness counterexample (n x 2 x 1 strip & general n1 x n2 x 1 bound)
+    Exact BFS: 2x2x1 (|super|=24, |2col|=6, dist=1); 4x2x1 (|super|=576, |2col|=36, dist=2); labelled parity pre-reduction worst-case = ceil(m/2) for m=1..8 PASSED
+    n=   20x2x1: exact chi_x diam >=   10, super counting bound =   10.28 (ratio >= 0.97)
+    n=  100x2x1: exact chi_x diam >=   50, super counting bound =   34.36 (ratio >= 1.46)
+    n= 1000x2x1: exact chi_x diam >=  500, super counting bound =  229.97 (ratio >= 2.17)
+    n=10000x2x1: exact chi_x diam >= 5000, super counting bound = 1725.23 (ratio >= 2.90)
+
+ALL CHECKS PASSED

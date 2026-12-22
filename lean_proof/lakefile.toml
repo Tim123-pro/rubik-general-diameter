@@ -1,0 +1,10 @@
+name = "GeneralPuzzle"
+version = "0.1.0"
+defaultTargets = ["generalpuzzle"]
+
+[[lean_lib]]
+name = "GeneralPuzzle"
+
+[[lean_exe]]
+name = "generalpuzzle"
+root = "Main"

@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0",
+  "paper": "A General Asymptotic Diameter Theorem for Parallelizable Twisty Puzzles",
+  "author": "DMK - Tim123-pro",
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "external_packages": [],
+  "forbidden_axioms_checked": ["sorryAx", "Lean.ofReduceBool"],
+  "allowed_standard_kernel_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "declaration_count": 31,
+  "declarations": [
+    {
+      "index": 1,
+      "name": "GeneralPuzzle.run_invWord_right",
+      "file": "lean_proof/GeneralPuzzle/Basic.lean",
+      "paper_ref": "Section 2.1, Lemma 2.1 (LTR word inversion)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Left-to-right right-inversion identity W ++ W^{-1} = id for any symmetric generating set with pointwise inverses.",
+      "axioms": ["propext"],
+      "unformalized_obligations": "None (complete foundational identity)."
+    },
+    {
+      "index": 2,
+      "name": "GeneralPuzzle.run_invWord_left",
+      "file": "lean_proof/GeneralPuzzle/Basic.lean",
+      "paper_ref": "Section 2.1, Lemma 2.1 (LTR word inversion)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Left-to-right left-inversion identity W^{-1} ++ W = id for any symmetric generating set with pointwise inverses.",
+      "axioms": ["propext"],
+      "unformalized_obligations": "None (complete foundational identity)."
+    },
+    {
+      "index": 3,
+      "name": "GeneralPuzzle.run_repWord_comm_order",
+      "file": "lean_proof/GeneralPuzzle/Basic.lean",
+      "paper_ref": "Section 2.1, Axiom (P1) / Lemma 4.1(d)",
+      "layer": "abstract_lemma",
+      "exact_claim": "A product of pairwise commuting order-e moves has order dividing e.",
+      "axioms": ["propext"],
+      "unformalized_obligations": "Checking pairwise commutativity and order e for concrete 3D puzzle slice turns."
+    },
+    {
+      "index": 4,
+      "name": "GeneralPuzzle.run_perm_of_pairwiseCommute",
+      "file": "lean_proof/GeneralPuzzle/Basic.lean",
+      "paper_ref": "Section 2.1, Axiom (P1) / Lemma 4.1(c)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Any two permutations of a pairwise commuting block word induce the identical state transformation.",
+      "axioms": ["propext"],
+      "unformalized_obligations": "Checking pairwise commutativity for concrete 3D puzzle column slices."
+    },
+    {
+      "index": 5,
+      "name": "GeneralPuzzle.add_compExp_mod_eq_zero",
+      "file": "lean_proof/GeneralPuzzle/Basic.lean",
+      "paper_ref": "Section 4.1, Lemma 4.1(d) (cyclic compensation)",
+      "layer": "abstract_lemma",
+      "exact_claim": "For every T and e > 0, (T + compExp T e) mod e = 0.",
+      "axioms": ["propext"],
+      "unformalized_obligations": "None (complete arithmetic identity)."
+    },
+    {
+      "index": 6,
+      "name": "GeneralPuzzle.add_compExp_mod_dvd",
+      "file": "lean_proof/GeneralPuzzle/Basic.lean",
+      "paper_ref": "Section 4.1, Lemma 4.1(d) (coset balance for m | e)",
+      "layer": "abstract_lemma",
+      "exact_claim": "For every T, e > 0, and m | e, (T + compExp T e) mod m = 0.",
+      "axioms": ["propext"],
+      "unformalized_obligations": "None (complete arithmetic identity)."
+    },
+    {
+      "index": 7,
+      "name": "GeneralPuzzle.ballWords_le_two_mul_pow",
+      "file": "lean_proof/GeneralPuzzle/Basic.lean",
+      "paper_ref": "Section 2.2, Eq. (1) (word-ball cardinality)",
+      "layer": "abstract_lemma",
+      "exact_claim": "For g >= 2 and every L >= 0, the number of words of length at most L is at most 2 * g^L.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unformalized_obligations": "Asymptotic logarithmic inversion and typical-case tail bound."
+    },
+    {
+      "index": 8,
+      "name": "GeneralPuzzle.finite_counting_lower_bound",
+      "file": "lean_proof/GeneralPuzzle/Basic.lean",
+      "paper_ref": "Section 2.2, Eq. (1) / Theorem 2.4(ii)-(iii)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Any nodup list S of states reachable within L moves over a g-generator alphabet (g >= 2) has |S| <= 2 * g^L.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unformalized_obligations": "Asymptotic ln|Omega_nu|/ln g_nu algebra and uniform-measure typical-case concentration."
+    },
+    {
+      "index": 9,
+      "name": "GeneralPuzzle.tubeStage_length_le",
+      "file": "lean_proof/GeneralPuzzle/TubeStage.lean",
+      "paper_ref": "Section 4.1, Lemma 4.1(a)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Tube-stage word length satisfies |W_T| <= |I| + 2 * |V| * |Y| * L_0.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unformalized_obligations": "Asymptotic summation over boxes in Eq. (9) and scale condition (3)."
+    },
+    {
+      "index": 10,
+      "name": "GeneralPuzzle.tubeStage_on_target",
+      "file": "lean_proof/GeneralPuzzle/TubeStage.lean",
+      "paper_ref": "Section 4.1, Lemma 4.1(b)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Under disjoint-support isolation, each target component (x, y) receives the exact conjugated move B_{y, gamma(v(x),y)} a_x B_{y, gamma(v(x),y)}^{-1}.",
+      "axioms": ["propext", "Quot.sound"],
+      "unformalized_obligations": "Existence of universal r-block covering lists (Theorem 3.2) and checking isolation on concrete 3D puzzles."
+    },
+    {
+      "index": 11,
+      "name": "GeneralPuzzle.tubeStage_outside",
+      "file": "lean_proof/GeneralPuzzle/TubeStage.lean",
+      "paper_ref": "Section 4.1, Lemma 4.1(c)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Every outside component satisfying disjoint-support isolation receives the bare commuting block product A(I).",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unformalized_obligations": "Checking disjoint-support isolation (2) for concrete 3D puzzles."
+    },
+    {
+      "index": 12,
+      "name": "GeneralPuzzle.box_compensation_outside",
+      "file": "lean_proof/GeneralPuzzle/TubeStage.lean",
+      "paper_ref": "Section 4.1, Lemma 4.1(d) (strict isolation L = empty)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Appending (-T mod e) copies of A(I) after T stages restores the exact identity on every outside component.",
+      "axioms": ["propext"],
+      "unformalized_obligations": "Full box-by-box solver assembly in Theorem 2.4."
+    },
+    {
+      "index": 13,
+      "name": "GeneralPuzzle.box_compensation_outside_mod_leakage",
+      "file": "lean_proof/GeneralPuzzle/TubeStage.lean",
+      "paper_ref": "Section 4.1, Lemma 4.1(d) (controlled leakage L)",
+      "layer": "abstract_lemma",
+      "exact_claim": "For arbitrary protected predicate Protected : Comp -> Prop excluding leakage L, T stages plus compensation fixes every protected component pointwise.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unformalized_obligations": "Sequential state-matching choice U_y(x) and Phase 4 cleanup bound in Theorem 2.6."
+    },
+    {
+      "index": 14,
+      "name": "GeneralPuzzle.box_reverse_independence",
+      "file": "lean_proof/GeneralPuzzle/TubeStage.lean",
+      "paper_ref": "Section 4.2, Theorem 2.4(i) & Theorem 2.6 (single-projection reverse-word bound)",
+      "layer": "abstract_lemma",
+      "exact_claim": "For a single equivariant projection to one fiber state space where every target in a nodup list is assumed to have a solver word to u0, |Targets| <= |Reach|.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unformalized_obligations": "Multi-box independence, product cardinality bound |Omega_nu| >= prod N_b^{l_b M_b}, logarithmic entropy sandwich ln|Omega_nu| = (1+o(1))E_nu, and typical-case concentration."
+    },
+    {
+      "index": 15,
+      "name": "GeneralPuzzle.spectator_layer_step",
+      "file": "lean_proof/GeneralPuzzle/Spectator.lean",
+      "paper_ref": "Section 5, Proposition 5.1 (inductive layer step)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Given solved layers < r in a downward-closed family F, one layer of size-r sets is solved in <= D * |layer| moves while preserving all layers < r.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unformalized_obligations": "Constructing F, Z_S and verifying Coordinate-Rule Hypotheses (CR1)-(CR2) of Lemma 5.2 per puzzle."
+    },
+    {
+      "index": 16,
+      "name": "GeneralPuzzle.abstract_spectator_inclusion_exclusion",
+      "file": "lean_proof/GeneralPuzzle/Spectator.lean",
+      "paper_ref": "Section 5, Proposition 5.1 (full inclusion-exclusion)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Full induction solving every subset S in a downward-closed finite family F in <= D * |F| moves.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unformalized_obligations": "Constructing F, Z_S and verifying Lemma 5.2 per concrete puzzle."
+    },
+    {
+      "index": 17,
+      "name": "GeneralPuzzle.comm_2cycle_2cycle_ltr",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 5, Lemma 5.4(i) (2-cycle x 2-cycle LTR)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Under LTR composition on arbitrary Omega, [(p, u), (p, w)] = (p, w, u) for pairwise distinct p, u, w.",
+      "axioms": ["propext"],
+      "unformalized_obligations": "General (a, b) cycle-length case (prose) and concrete 3D cycle geometry."
+    },
+    {
+      "index": 18,
+      "name": "GeneralPuzzle.comm_3cycle_3cycle_ltr",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 5, Lemma 5.4(i) (3-cycle x 3-cycle LTR; Pyraminx)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Under LTR composition on arbitrary Omega, [(p, u1, u2), (p, w1, w2)] = (p, w2, u2) for 5 pairwise distinct points.",
+      "axioms": ["propext"],
+      "unformalized_obligations": "Verifying concrete Pyraminx 3-cycle supports intersect at a singleton."
+    },
+    {
+      "index": 19,
+      "name": "GeneralPuzzle.comm_5cycle_5cycle_ltr",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 5, Lemma 5.4(i) (5-cycle x 5-cycle LTR; Megaminx)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Under LTR composition on arbitrary Omega, [(p, u1..u4), (p, w1..w4)] = (p, w4, u4) for 9 pairwise distinct points.",
+      "axioms": ["propext"],
+      "unformalized_obligations": "Verifying concrete Megaminx 5-cycle supports intersect at a singleton."
+    },
+    {
+      "index": 20,
+      "name": "GeneralPuzzle.goursat_disjoint_support_contradiction",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 5, Lemma 5.4(iii) (Goursat obstruction)",
+      "layer": "abstract_lemma",
+      "exact_claim": "For disjoint nonempty A, B with c1, c2 outside A union B, pi = (b, c1, c2) refutes any bijection tau satisfying B = tau(A) and pi(B) = tau(pi(A)).",
+      "axioms": ["propext"],
+      "unformalized_obligations": "Simplicity of Alt(Omega) and Goursat normal-subgroup assembly."
+    },
+    {
+      "index": 21,
+      "name": "GeneralPuzzle.goursat_disjoint_support_kernel_witness",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 5, Lemma 5.4(iii) (automorphism-free kernel witness)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Under LTR composition, u = [a_*, (pi, pi)] = (id, g2) has first coordinate identically id and g2(c2) != c2.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unformalized_obligations": "Simplicity of Alt(Omega) (|Omega| >= 5) and normal-subgroup closure concluding K = Alt(Omega)^2."
+    },
+    {
+      "index": 22,
+      "name": "GeneralPuzzle.board_parity_law",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 6.2, Corollary 6.2 (board parity law)",
+      "layer": "finite_certificate",
+      "exact_claim": "Boolean parity identity: if r1 xor c1 = rx xor c1 = r1 xor cy = false, then rx xor cy = false.",
+      "axioms": ["propext"],
+      "unformalized_obligations": "Linking abstract parity bits to concrete board row/column flip counts."
+    },
+    {
+      "index": 23,
+      "name": "GeneralPuzzle.cuboid180_parity_law",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 6.3, Corollary 6.3 (180-deg cuboid parity law)",
+      "layer": "finite_certificate",
+      "exact_claim": "Exact Z/2Z parity homomorphism sgn(O_z) = sgn(E_x) xor sgn(E_y) xor sgn(corners) across all generator classes.",
+      "axioms": ["propext", "Classical.choice"],
+      "unformalized_obligations": "Verifying each 3D 180-deg cuboid slice turn matches its generator-class parity table."
+    },
+    {
+      "index": 24,
+      "name": "GeneralPuzzle.sqCuboid_cap_parity_law",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 6.4, Corollary 6.4 (square-cuboid cap parity law)",
+      "layer": "finite_certificate",
+      "exact_claim": "Exact Z/2Z parity homomorphism sgn(O_z(a,b)) = sgn(corners) xor sgn(E_cap(a)) xor sgn(E_cap(b)) across all generator classes.",
+      "axioms": ["propext", "Classical.choice"],
+      "unformalized_obligations": "Verifying each 3D square-cuboid slice turn matches its generator-class parity table."
+    },
+    {
+      "index": 25,
+      "name": "GeneralPuzzle.sqCuboid_side_parity_law",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 6.4, Corollary 6.4 (square-cuboid side parity law)",
+      "layer": "finite_certificate",
+      "exact_claim": "Exact Z/2Z parity homomorphism sgn(O_s(a,z)) = sgn(corners) xor sgn(E_cap(a)) xor sgn(E_vert(z)) across all generator classes.",
+      "axioms": ["propext", "Classical.choice"],
+      "unformalized_obligations": "Verifying each 3D square-cuboid slice turn matches its generator-class parity table."
+    },
+    {
+      "index": 26,
+      "name": "GeneralPuzzle.rubik_square_template_cert",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 6.2, Corollary 6.2 (board S_4/Alt(4) template)",
+      "layer": "finite_certificate",
+      "exact_claim": "|C_tilde| = 4 involutions in S_4, Alt(4) subset C_tilde^4, and exactly 6 visible 2-color states.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unformalized_obligations": "Geometric correspondence to board tiles and spectral-gap mixing (Lemma 3.1)."
+    },
+    {
+      "index": 27,
+      "name": "GeneralPuzzle.cuboid180_template_cert",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 6.3, Corollary 6.3 (180-deg cuboid G_pair template)",
+      "layer": "finite_certificate",
+      "exact_claim": "|C_cub| = 6 involutions, |G_pair| = 96, |G_pair^(0)| = 48, closure, 5 exact word witnesses, and 12 visible 2-color states.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unformalized_obligations": "Geometric correspondence to n1 x n2 x n3 cuboid stickers (proved in prose)."
+    },
+    {
+      "index": 28,
+      "name": "GeneralPuzzle.sqCuboid_side_template_cert",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 6.4, Corollary 6.4 Steps 1-4 (square-cuboid side template)",
+      "layer": "finite_certificate",
+      "exact_claim": "Order-4 alpha_+, alpha_-, |H| = 144, |C_tilde_side| = 72, h1, h2 in H, exact w1, w2 and isolated 3-cycles w1^5 = (id,(2,7,6)), w2^5 = ((2,3,5),id) on Fin 8.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unformalized_obligations": "Physical 8-sticker coordinate realization and Step 5 H-conjugation K_{4,4} connectivity (both proved in prose)."
+    },
+    {
+      "index": 29,
+      "name": "GeneralPuzzle.sweep_balance_order5",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 6.5, Corollary 6.5 (Megaminx order-5 balance)",
+      "layer": "abstract_lemma",
+      "exact_claim": "For every T : Nat, (T + compExp T 5) mod 5 = 0.",
+      "axioms": ["propext"],
+      "unformalized_obligations": "Dodecahedron 3D flag geometry and shallow-cut threshold (proved in prose)."
+    },
+    {
+      "index": 30,
+      "name": "GeneralPuzzle.three_cycle_ltr_fix_step",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 5, Lemma 5.4(ii) Case 1 (LTR 3-cycle fix step)",
+      "layer": "abstract_lemma",
+      "exact_claim": "Under LTR composition on arbitrary Omega, (g (a, w, b))(w) = w when g(w) = a, whereas (g (a, b, w))(w) != w.",
+      "axioms": ["propext"],
+      "unformalized_obligations": "Full support-graph connectivity induction of Lemma 5.4(ii) (proved in prose)."
+    },
+    {
+      "index": 31,
+      "name": "GeneralPuzzle.pyraminx_second_sweep_separation",
+      "file": "lean_proof/GeneralPuzzle/Templates.lean",
+      "paper_ref": "Section 6.6, Lemma 6.6(b)-(c) (Pyraminx second-sweep separation)",
+      "layer": "abstract_lemma",
+      "exact_claim": "For arbitrary integers n, lx, ly with 1 <= ly < lx and interior box coordinates, proves 0 < x'-1 < x' < y < z, leakage window inclusion, inter-box gap disjointness, and interior preservation.",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "unformalized_obligations": "Linking barycentric slab coordinates to 3D Pyraminx slice moves and 5-region residual count (proved in prose)."
+    }
+  ]
+}
